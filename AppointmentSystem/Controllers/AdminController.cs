@@ -17,11 +17,13 @@ namespace AppointmentSystem.Controllers
     {
         private readonly ApplicationDbContext _context;
         private readonly UserManager<ApplicationUser> _userManager;
+        private readonly IConfiguration _configuration;
 
-        public AdminController(ApplicationDbContext context, UserManager<ApplicationUser> userManager)
+        public AdminController(ApplicationDbContext context, UserManager<ApplicationUser> userManager, IConfiguration configuration)
         {
             _context = context;
             _userManager = userManager;
+            _configuration = configuration;
         }
 
         public async Task<IActionResult> Dashboard()
@@ -272,7 +274,11 @@ namespace AppointmentSystem.Controllers
                 employee.PhoneNumberConfirmed = true; // Telefon onayını otomatik yap
 
                 // Geçici şifre oluştur
-                var tempPassword = "Employee123!";
+                var tempPassword = _configuration["SeedSettings:EmployeeTempPassword"];
+                if (string.IsNullOrEmpty(tempPassword))
+                {
+                    return Json(new { success = false, message = "SeedSettings:EmployeeTempPassword ayarı boş. Lütfen yapılandırmaya geçici bir şifre ekleyin." });
+                }
                 var result = await _userManager.CreateAsync(employee, tempPassword);
 
                 if (result.Succeeded)

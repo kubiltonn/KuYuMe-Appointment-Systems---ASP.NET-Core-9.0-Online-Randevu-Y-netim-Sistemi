@@ -92,9 +92,9 @@ using (var scope = app.Services.CreateScope())
 
     // Admin kullanıcıyı ekle
     string adminEmail = "admin@example.com";
-    string adminPassword = "Admin123!";
+    string? adminPassword = builder.Configuration["SeedSettings:AdminPassword"];
     var adminUser = await userManager.FindByEmailAsync(adminEmail);
-    if (adminUser == null)
+    if (adminUser == null && !string.IsNullOrEmpty(adminPassword))
     {
         adminUser = new ApplicationUser
         {
@@ -114,7 +114,7 @@ using (var scope = app.Services.CreateScope())
             await userManager.AddToRoleAsync(adminUser, "Admin");
         }
     }
-    else
+    else if (adminUser != null)
     {
         if (!await userManager.IsInRoleAsync(adminUser, "Admin"))
             await userManager.AddToRoleAsync(adminUser, "Admin");
