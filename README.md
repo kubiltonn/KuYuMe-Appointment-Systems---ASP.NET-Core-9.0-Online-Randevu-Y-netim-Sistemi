@@ -5,14 +5,12 @@ Proje, kullanıcı deneyimini artırmayı, hizmet süreçlerini dijitalleştirer
 -- Özellikler
 - ASP.NET Core 9.0 (MVC + Web API)
 - Entity Framework Core (Code First + Migration)
-- JWT ile güvenli kimlik doğrulama
+- ASP.NET Core Identity ile kimlik doğrulama
 - Rol tabanlı erişim kontrolü (Admin, Çalışan, Müşteri)
-- Redis + In-Memory Cache ile yüksek performans
+- In-Memory Cache
 - E-posta bildirim sistemi (MailKit)
-- Swagger UI ile uç nokta dokümantasyonu
 - Docker konteyner desteği
-- CI/CD için GitHub Actions entegrasyonu
-- Serilog ile gelişmiş loglama altyapısı
+- GitHub Actions ile otomatik derleme (CI)
 
 -- Kullanıcı Rollerine Göre İşlevler
 Müşteri: Hizmet seçme, çalışan filtreleme, randevu oluşturma/görüntüleme/iptal etme.
@@ -23,8 +21,6 @@ Yönetici: Kullanıcı, çalışan ve hizmet yönetimi, istatistik takibi.
 
 -- Güvenlik
 ASP.NET Core Identity altyapısı
-
-JWT tabanlı API kimlik doğrulama
 
 XSS’e karşı input validasyonu ve encoding
 
@@ -37,13 +33,9 @@ Entity Framework Core
 
 SQL Server
 
-Redis + In-Memory Cache
+In-Memory Cache
 
 Docker
-
-Swagger
-
-Serilog
 
 GitHub Actions
 
